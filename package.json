@@ -1,0 +1,43 @@
+{
+  "name": "automata-grader",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "test": "vitest run",
+    "typecheck": "next typegen && tsc --noEmit",
+    "grade": "tsx src/core/cli.ts",
+    "test:coverage": "vitest run --coverage --coverage.include=src/core/** --coverage.exclude=src/core/cli.ts --coverage.exclude=src/core/test-utils.ts",
+    "test:integration": "vitest run --config vitest.integration.config.mts",
+    "build:edge": "node scripts/build-edge.mjs",
+    "test:e2e": "playwright test",
+    "eval": "tsx eval/run.ts",
+    "eval:real": "tsx eval/real/compare.ts",
+    "eval:usability": "tsx eval/usability/summarize.ts"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "cytoscape": "^3.35.0",
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^24.19.4",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitest/coverage-v8": "^5.1.2",
+    "esbuild": "^0.28.2",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "fast-check": "^4.11.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  }
+}

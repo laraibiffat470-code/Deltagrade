@@ -1,0 +1,12 @@
+{
+  "type": "nfa",
+  "alphabet": ["a", "b"],
+  "states": ["p", "q", "r", "s"],
+  "start": "p",
+  "accept": ["s"],
+  "transitions": [
+    { "from": "p", "symbol": "a", "to": "p" }, { "from": "p", "symbol": "b", "to": "p" },
+    { "from": "p", "symbol": "a", "to": "q" }, { "from": "q", "symbol": "b", "to": "r" },
+    { "from": "r", "symbol": "b", "to": "s" }
+  ]
+}
