@@ -49,3 +49,12 @@ penalised; the marker may trace strings by hand but may not execute code on a su
   incomplete DFAs allowed. Auto mark = round(score × 100). Pass = mark ≥ 50 for both graders.
 - Report Pearson r, Spearman ρ, mean absolute difference, pass/fail agreement and Cohen's κ, and explain **every**
   submission where the marks differ by 20 or more.
+
+## Deviation log
+
+1. **Sample redrawn once, before any submission was viewed.** The first draw used a CSV reader that treated a stray
+   quote in `dfa2.csv` as opening a quoted field, so it silently dropped that file's 63 attempts (frame 1,813 instead
+   of 1,876). Only the manifest metadata (source file, row, state count) had been printed; no submission had been
+   viewed, marked or graded. The reader was fixed to match Python's `csv` module (checked row-for-row on all 22 DFA
+   files) and the sample was redrawn with the **same seed**. Frame: 1,883 attempts, 7 exact duplicates removed,
+   0 unreadable, 1,876 distinct. Every attempt in the frame is a complete, deterministic DFA.

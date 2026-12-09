@@ -1,0 +1,286 @@
+{
+  "dataset": "https://github.com/AutomataTutor/automatatutor-data",
+  "datasetCommit": "4ce8bcb442428cd9d3642f2741bc64ff4c8efbcd",
+  "problem": "Contains 'aaa' exactly once",
+  "seed": 20261209,
+  "n": 30,
+  "frame": {
+    "attempts": 1883,
+    "duplicatesRemoved": 7,
+    "unreadableRemoved": 0,
+    "distinctReadable": 1876
+  },
+  "referenceSha256": "e15a2bcfb217b493788ffe7008f4ee059e5c0791c0449b0a12c77cccf4d1c14c",
+  "submissions": [
+    {
+      "anon_id": "A01",
+      "source": "dfa/dfa2.csv",
+      "csvRow": 1288,
+      "attemptSha256": "d8e3f5dc029e5b5b1b7baf4444b70eac0ec605af3d35c38f92c764884f02ec91",
+      "type": "dfa",
+      "states": 9,
+      "incomplete": false
+    },
+    {
+      "anon_id": "A02",
+      "source": "dfa/dfa7.csv",
+      "csvRow": 609,
+      "attemptSha256": "847a723a4234a5be26764fa0831437cd1b97f53d45e873af9e8057e31228b3f2",
+      "type": "dfa",
+      "states": 9,
+      "incomplete": false
+    },
+    {
+      "anon_id": "A03",
+      "source": "dfa/dfa7.csv",
+      "csvRow": 463,
+      "attemptSha256": "372c2624fe0baecdba54f46c487bee499e196344994827ba5af062caf55054a8",
+      "type": "dfa",
+      "states": 8,
+      "incomplete": false
+    },
+    {
+      "anon_id": "A04",
+      "source": "dfa/dfa6.csv",
+      "csvRow": 795,
+      "attemptSha256": "35c3f8b285dcb00d8bb959b80527bc0ac20520ab10084ba37a1b7f3c5fcd119f",
+      "type": "dfa",
+      "states": 6,
+      "incomplete": false
+    },
+    {
+      "anon_id": "A05",
+      "source": "dfa/dfa9.csv",
+      "csvRow": 711,
+      "attemptSha256": "722dc35663f4b39e4471c6efeb79d798267f878bd99dfc2fdc6b6ca4f53782fb",
+      "type": "dfa",
+      "states": 8,
+      "incomplete": false
+    },
+    {
+      "anon_id": "A06",
+      "source": "dfa/dfa7.csv",
+      "csvRow": 298,
+      "attemptSha256": "7a2331a93fe1a01e2f57b20feeb331f3f17472599185f48d2a4233e849b1b0f3",
+      "type": "dfa",
+      "states": 9,
+      "incomplete": false
+    },
+    {
+      "anon_id": "A07",
+      "source": "dfa/dfa3.csv",
+      "csvRow": 893,
+      "attemptSha256": "268fb18132b0eb1a97bd81b11677d15d660be64d3d6a7bbd9091e3e5a908cfc9",
+      "type": "dfa",
+      "states": 10,
+      "incomplete": false
+    },
+    {
+      "anon_id": "A08",
+      "source": "dfa/dfa7.csv",
+      "csvRow": 547,
+      "attemptSha256": "b734af8cbda18f78a888fcd004827f69cb87b43244ce2bdf4fe2157fd93ac9f0",
+      "type": "dfa",
+      "states": 7,
+      "incomplete": false
+    },
+    {
+      "anon_id": "A09",
+      "source": "dfa/dfa6.csv",
+      "csvRow": 666,
+      "attemptSha256": "4c3a225f9d4c998e6a4af4ccf9d65dd31e018b1d4851a222cd6d044b35bdad2c",
+      "type": "dfa",
+      "states": 8,
+      "incomplete": false
+    },
+    {
+      "anon_id": "A10",
+      "source": "dfa/dfa10.csv",
+      "csvRow": 101,
+      "attemptSha256": "ebe8ed9cf92bb7f98ae3321e78408ba6ee9c87153c3a0f9fe03c83c3bd9c42f5",
+      "type": "dfa",
+      "states": 4,
+      "incomplete": false
+    },
+    {
+      "anon_id": "A11",
+      "source": "dfa/dfa3.csv",
+      "csvRow": 122,
+      "attemptSha256": "efe9c2c2f7317ebc0050ea300e3b29f26039a09f8206823e31a5d9719469ef01",
+      "type": "dfa",
+      "states": 5,
+      "incomplete": false
+    },
+    {
+      "anon_id": "A12",
+      "source": "dfa/dfa7.csv",
+      "csvRow": 712,
+      "attemptSha256": "252ed425094cbd183c5a90f25866125d1f5900e4c196a4a81fb8596e1409b996",
+      "type": "dfa",
+      "states": 5,
+      "incomplete": false
+    },
+    {
+      "anon_id": "A13",
+      "source": "dfa/dfa4.csv",
+      "csvRow": 200,
+      "attemptSha256": "560889f8a17998551f34c45bea26b26618f952e066e45b8d06120fb390fb0700",
+      "type": "dfa",
+      "states": 8,
+      "incomplete": false
+    },
+    {
+      "anon_id": "A14",
+      "source": "dfa/dfa4.csv",
+      "csvRow": 751,
+      "attemptSha256": "651a3732cdd0253f5c3dbf55782366beb7fc05e3858ee50fa952f1dea1252284",
+      "type": "dfa",
+      "states": 9,
+      "incomplete": false
+    },
+    {
+      "anon_id": "A15",
+      "source": "dfa/dfa4.csv",
+      "csvRow": 789,
+      "attemptSha256": "1f8ab0172c513f5b29d93faaec64e4561b57618d1347c0b180e5b4e7b98fb823",
+      "type": "dfa",
+      "states": 5,
+      "incomplete": false
+    },
+    {
+      "anon_id": "A16",
+      "source": "dfa/dfa3.csv",
+      "csvRow": 681,
+      "attemptSha256": "c893c1c7475058176b348ccbea93faf8d5b194a38346fe8d350e4a05d99800b4",
+      "type": "dfa",
+      "states": 8,
+      "incomplete": false
+    },
+    {
+      "anon_id": "A17",
+      "source": "dfa/dfa7.csv",
+      "csvRow": 188,
+      "attemptSha256": "2fa2612eabe10ae98719d355b21555b24f14cdc57717b96d0e563a9813c51505",
+      "type": "dfa",
+      "states": 9,
+      "incomplete": false
+    },
+    {
+      "anon_id": "A18",
+      "source": "dfa/dfa8.csv",
+      "csvRow": 676,
+      "attemptSha256": "5b933c5c7f3232b237f6883937ae5b4cc269f9d7aad750fadf6af9c5a94520ae",
+      "type": "dfa",
+      "states": 6,
+      "incomplete": false
+    },
+    {
+      "anon_id": "A19",
+      "source": "dfa/dfa9.csv",
+      "csvRow": 704,
+      "attemptSha256": "27bf9a4c57a7438e69dc1567c47e7778cf2ffcfec9090b3c47626772e5156f32",
+      "type": "dfa",
+      "states": 7,
+      "incomplete": false
+    },
+    {
+      "anon_id": "A20",
+      "source": "dfa/dfa6.csv",
+      "csvRow": 594,
+      "attemptSha256": "8d3a02901ff7893e0d32451d55d2fa07a563ee97d7079da4d6e8f44f6c2a8b9d",
+      "type": "dfa",
+      "states": 9,
+      "incomplete": false
+    },
+    {
+      "anon_id": "A21",
+      "source": "dfa/dfa4.csv",
+      "csvRow": 978,
+      "attemptSha256": "467b00b6dcbb989b7071c604e36c842424a0c993e4073b0b15f4c86416517193",
+      "type": "dfa",
+      "states": 5,
+      "incomplete": false
+    },
+    {
+      "anon_id": "A22",
+      "source": "dfa/dfa6.csv",
+      "csvRow": 411,
+      "attemptSha256": "5c817b684f285edaea5abe0c2fcd49a49799183744e854e07491edfa15a64c9a",
+      "type": "dfa",
+      "states": 9,
+      "incomplete": false
+    },
+    {
+      "anon_id": "A23",
+      "source": "dfa/dfa6.csv",
+      "csvRow": 618,
+      "attemptSha256": "f29675722c9e8ca4fcc95fa6e33f65b3a23d650e5b8fc57b5bc958093b21e976",
+      "type": "dfa",
+      "states": 7,
+      "incomplete": false
+    },
+    {
+      "anon_id": "A24",
+      "source": "dfa/dfa2.csv",
+      "csvRow": 1362,
+      "attemptSha256": "4f6642470c0663b0815be8d6ff3baee989e54d94906569b6385b96a6cbf4c8e3",
+      "type": "dfa",
+      "states": 6,
+      "incomplete": false
+    },
+    {
+      "anon_id": "A25",
+      "source": "dfa/dfa9.csv",
+      "csvRow": 766,
+      "attemptSha256": "919d1734893cbaff04aa035e653bae7ff62599eceaf60a5b157ba785354bbcec",
+      "type": "dfa",
+      "states": 10,
+      "incomplete": false
+    },
+    {
+      "anon_id": "A26",
+      "source": "dfa/dfa4.csv",
+      "csvRow": 788,
+      "attemptSha256": "9a54ffc8e61c93f9566faa2f1ec257d46d22434e52784d7c79f45b51c9771776",
+      "type": "dfa",
+      "states": 7,
+      "incomplete": false
+    },
+    {
+      "anon_id": "A27",
+      "source": "dfa/dfa4.csv",
+      "csvRow": 352,
+      "attemptSha256": "b664f5f20713c816a83b6461fb46c5b87d62cb6da682eaff283f46a3fdcfef81",
+      "type": "dfa",
+      "states": 10,
+      "incomplete": false
+    },
+    {
+      "anon_id": "A28",
+      "source": "dfa/dfa4.csv",
+      "csvRow": 973,
+      "attemptSha256": "ef2a79b88e0a5797461179fe1040b998134b3c8bf34589f2da29526af08ba247",
+      "type": "dfa",
+      "states": 5,
+      "incomplete": false
+    },
+    {
+      "anon_id": "A29",
+      "source": "dfa/dfa7.csv",
+      "csvRow": 198,
+      "attemptSha256": "118dfae00fe879ae0154128902338301b6dfda49af0a0dd23d56ed86e186b474",
+      "type": "dfa",
+      "states": 4,
+      "incomplete": false
+    },
+    {
+      "anon_id": "A30",
+      "source": "dfa/dfa2.csv",
+      "csvRow": 1278,
+      "attemptSha256": "b136023210a5b37b3b0755572e97a8bfa7e1f398db9c54e4ef573f962703b4b2",
+      "type": "dfa",
+      "states": 5,
+      "incomplete": false
+    }
+  ]
+}

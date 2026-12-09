@@ -7,12 +7,15 @@ import type { Result } from "../../src/core/types";
 /**
  * RFC 4180 CSV: quoted fields may contain commas, newlines and doubled quotes ("").
  * The dataset's XML columns span many lines, so a line-based split would break them.
+ * Lenient like Python's csv module: a quote opens a quoted field only at the start of the field, and is literal
+ * elsewhere. One file of the dataset (dfa2.csv) has such a stray quote; a strict reader would swallow 1,000+ rows.
  */
 export function parseCsv(text: string): string[][] {
   const rows: string[][] = [];
   let row: string[] = [];
   let field = "";
   let quoted = false;
+  let atStart = true;
   for (let i = 0; i < text.length; i++) {
     const c = text[i];
     if (quoted) {
@@ -21,17 +24,26 @@ export function parseCsv(text: string): string[][] {
         i++;
       } else if (c === '"') quoted = false;
       else field += c;
-    } else if (c === '"') quoted = true;
-    else if (c === ",") {
+      continue;
+    }
+    if (c === '"' && atStart) {
+      quoted = true;
+      atStart = false;
+    } else if (c === ",") {
       row.push(field);
       field = "";
+      atStart = true;
     } else if (c === "\n" || c === "\r") {
       if (c === "\r" && text[i + 1] === "\n") i++;
       row.push(field);
       rows.push(row);
       row = [];
       field = "";
-    } else field += c;
+      atStart = true;
+    } else {
+      field += c;
+      atStart = false;
+    }
   }
   if (field !== "" || row.length) {
     row.push(field);

@@ -24,6 +24,10 @@ describe("parseCsv", () => {
     ]);
   });
 
+  test("a quote inside an unquoted field is literal (as in Python's csv module)", () => {
+    expect(parseCsv('\nat most one 1",x\n"q",y\n')).toEqual([[""], ['at most one 1"', "x"], ["q", "y"]]);
+  });
+
   test("keeps a last row without a trailing newline", () => {
     expect(parseCsv("a,b\nc,d")).toEqual([["a", "b"], ["c", "d"]]);
   });
