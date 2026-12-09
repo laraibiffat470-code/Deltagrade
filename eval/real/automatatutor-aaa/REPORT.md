@@ -41,7 +41,7 @@ The protocol was fixed before any submission was seen, and git history shows the
 | `61c9330` | Protocol, rubric and tools committed; nothing sampled yet |
 | `b96fdc9` | Sample drawn; manifest committed; nothing marked or graded |
 | `f83a86c` | Hand marks committed (`marks.csv`, sha256 `6db2552d…`) **before the auto-grader was run** |
-| (this commit) | Comparison, exploratory analysis, this report |
+| `ca8b6d0` | Comparison, exploratory analysis, this report |
 
 **Marker.** No instructor marks exist for this data and none was available, so the marks come from a **stand-in
 marker: Claude, the AI assistant that ran this evaluation.** Each submission was marked by hand from its transition
