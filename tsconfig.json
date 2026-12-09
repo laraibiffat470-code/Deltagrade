@@ -36,8 +36,5 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts"
   ],
-  "exclude": [
-    "node_modules",
-    "supabase"
-  ]
+"exclude": ["node_modules", "supabase", "toa-automata-grader"]
 }

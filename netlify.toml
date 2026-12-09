@@ -10,7 +10,7 @@
   for = "/*"
   [headers.values]
     # Next's static export uses inline bootstrap scripts, hence 'unsafe-inline' for scripts.
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://ltyevoheqbjxcpicdazh.supabase.co wss://ltyevoheqbjxcpicdazh.supabase.co; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://xokidqrbgyfuepqbjpng.supabase.co wss://xokidqrbgyfuepqbjpng.supabase.co; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
     X-Frame-Options = "DENY"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"

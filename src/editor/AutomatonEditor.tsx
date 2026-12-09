@@ -15,8 +15,6 @@ type Selection = { kind: "state"; name: string } | { kind: "edge"; from: string;
 type Applicable = M.Draft | Result<M.Draft>;
 
 const GHOST = "\u0000start";
-/** Keeps a 2-state machine from filling the whole canvas after "Fit". */
-const MAX_FIT_ZOOM = 1.3;
 
 const STYLE: StylesheetJson = [
   {
@@ -123,6 +121,15 @@ export function AutomatonEditor({ draft, onChange }: Props) {
     setMessage(m === "connect" ? "Tap the state the transition starts from." : "");
   };
 
+  const needState = () => setMessage("Click a state in the diagram first.");
+
+  const clearAll = () => {
+    if (draft.states.length === 0 && draft.transitions.length === 0) return;
+    if (!window.confirm("Remove all states and transitions?")) return;
+    setSelection(null);
+    apply(M.emptyDraft(draft.type, draft.alphabet));
+  };
+
   useEffect(() => {
     let cancelled = false;
     let cy: Core | undefined;
@@ -188,17 +195,6 @@ export function AutomatonEditor({ draft, onChange }: Props) {
   }, [draft, selection, ready]);
 
   const selectedState = selection?.kind === "state" && draft.states.includes(selection.name) ? selection.name : null;
-  const selectedEdge = selection?.kind === "edge" ? selection : null;
-
-  const fitView = () => {
-    const cy = cyRef.current;
-    if (!cy) return;
-    cy.fit(undefined, 40);
-    if (cy.zoom() > MAX_FIT_ZOOM) {
-      cy.zoom(MAX_FIT_ZOOM);
-      cy.center();
-    }
-  };
 
   const exportJson = () => {
     const r = M.toJson(draft);
@@ -228,64 +224,33 @@ export function AutomatonEditor({ draft, onChange }: Props) {
   return (
     <div className="editor">
       <div className="toolbar" role="toolbar" aria-label="Automaton editor">
-        <button onClick={() => apply(M.addState(draft))}>+ State</button>
-        <button aria-pressed={mode === "move"} onClick={() => setMode("move")}>
-          Select / move
+        <button type="button" onClick={() => apply(M.addState(draft))}>
+          + State
         </button>
-        <button aria-pressed={mode === "connect"} onClick={() => setMode("connect")}>
+        <button type="button" aria-pressed={mode === "connect"} onClick={() => setMode(mode === "connect" ? "move" : "connect")}>
           Add transition
         </button>
-        {selectedState && (
-          <>
-            <span className="sep" />
-            <button onClick={() => apply(M.setStart(draft, selectedState))}>Make start</button>
-            <button onClick={() => apply(M.toggleAccept(draft, selectedState))}>
-              {draft.accept.includes(selectedState) ? "Make non-accepting" : "Make accepting"}
-            </button>
-            <button
-              onClick={() => {
-                const to = window.prompt(`New name for ${selectedState}`, selectedState);
-                if (to === null) return;
-                const r = M.renameState(draft, selectedState, to);
-                if (r.ok) setSelection({ kind: "state", name: to.trim() });
-                apply(r);
-              }}
-            >
-              Rename
-            </button>
-            <button
-              className="danger"
-              onClick={() => {
-                setSelection(null);
-                apply(M.removeState(draft, selectedState));
-              }}
-            >
-              Delete state
-            </button>
-          </>
-        )}
-        {selectedEdge && (
-          <>
-            <span className="sep" />
-            <button onClick={() => askLabel(selectedEdge.from, selectedEdge.to)}>Edit symbols</button>
-            <button
-              className="danger"
-              onClick={() => {
-                setSelection(null);
-                apply(M.setEdgeLabel(draft, selectedEdge.from, selectedEdge.to, ""));
-              }}
-            >
-              Delete transition
-            </button>
-          </>
-        )}
+        <button type="button" onClick={() => (selectedState ? apply(M.setStart(draft, selectedState)) : needState())}>
+          Start state
+        </button>
+        <button
+          type="button"
+          aria-pressed={!!selectedState && draft.accept.includes(selectedState)}
+          onClick={() => (selectedState ? apply(M.toggleAccept(draft, selectedState)) : needState())}
+        >
+          Final state
+        </button>
+        <button type="button" className="danger" onClick={clearAll}>
+          Clear all
+        </button>
         <span className="grow" />
-        <button onClick={fitView}>Fit</button>
         <label className="button">
           Import JSON
           <input type="file" accept=".json,application/json" hidden onChange={(e) => importJson(e.target.files?.[0])} />
         </label>
-        <button onClick={exportJson}>Export JSON</button>
+        <button type="button" onClick={exportJson}>
+          Export JSON
+        </button>
       </div>
       <div ref={container} className="canvas" aria-label="Automaton drawing area. Double-click empty space to add a state." />
       <p className="hint" role="status">
@@ -335,7 +300,7 @@ function TablesEditor({ draft, apply }: { draft: M.Draft; apply: (r: Applicable)
                 <input type="checkbox" checked={draft.accept.includes(s)} onChange={() => apply(M.toggleAccept(draft, s))} aria-label={`${s} is accepting`} />
               </td>
               <td>
-                <button className="link danger" onClick={() => apply(M.removeState(draft, s))}>
+                <button type="button" className="link danger" onClick={() => apply(M.removeState(draft, s))}>
                   Delete
                 </button>
               </td>
@@ -360,7 +325,7 @@ function TablesEditor({ draft, apply }: { draft: M.Draft; apply: (r: Applicable)
               <td>{e.label}</td>
               <td>{e.to}</td>
               <td>
-                <button className="link danger" onClick={() => apply(M.setEdgeLabel(draft, e.from, e.to, ""))}>
+                <button type="button" className="link danger" onClick={() => apply(M.setEdgeLabel(draft, e.from, e.to, ""))}>
                   Delete
                 </button>
               </td>
@@ -369,7 +334,7 @@ function TablesEditor({ draft, apply }: { draft: M.Draft; apply: (r: Applicable)
         </tbody>
       </table>
       {draft.states.length > 0 && (
-        <form className="row" onSubmit={addTransition}>
+        <div className="row">
           <label>
             From
             <select value={src} onChange={(e) => setFrom(e.target.value)}>
@@ -390,8 +355,10 @@ function TablesEditor({ draft, apply }: { draft: M.Draft; apply: (r: Applicable)
               ))}
             </select>
           </label>
-          <button>Add transition</button>
-        </form>
+          <button type="button" onClick={addTransition}>
+            Add transition
+          </button>
+        </div>
       )}
     </details>
   );
