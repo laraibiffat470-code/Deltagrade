@@ -1,0 +1,5 @@
+# Regenerated from the public AutomataTutor dataset by `npm run eval:sample` (its usage policy forbids re-hosting).
+submissions/
+reference.json
+marking-sheet.md
+marks-template.csv

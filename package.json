@@ -16,6 +16,7 @@
     "test:e2e": "playwright test",
     "eval": "tsx eval/run.ts",
     "eval:real": "tsx eval/real/compare.ts",
+    "eval:sample": "tsx eval/real/automatatutor-sample.ts",
     "eval:usability": "tsx eval/usability/summarize.ts"
   },
   "dependencies": {
