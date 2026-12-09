@@ -234,7 +234,7 @@ All answers are JSON. Alphabet symbols are single characters other than `ε ∅ 
 |---|---|
 | `npm run dev` | Local website on http://localhost:3000 |
 | `npm run build` | Static site in `out/` |
-| `npm test` | Unit, property and evaluation tests (295) |
+| `npm test` | Unit, property and evaluation tests (311) |
 | `npm run test:coverage` | Same, with coverage of `src/core` |
 | `npm run test:integration` | RLS and grading function against the live Supabase project (needs `.env.test.local`) |
 | `npm run test:e2e` | Playwright browser tests; `BASE_URL=https://… npm run test:e2e` tests a deployed site |
@@ -243,6 +243,8 @@ All answers are JSON. Alphabet symbols are single characters other than `ε ∅ 
 | `npm run build:edge` | Rebuild `supabase/functions/grade/bundle.js` |
 | `npm run eval` | Re-run evaluation 1 and write `eval/report.md` |
 | `npm run eval:real -- <marks.csv> <reference.json>` | Evaluation 2 (real submissions vs instructor marks) |
+| `npm run eval:sample -- <automatatutor-data> <out dir>` | Evaluation 2 data: seeded sample of AutomataTutor attempts + marking sheet |
+| `npm run eval:explore -- <marks.csv> <reference.json>` | Evaluation 2: compare alternative partial-credit measures (exploratory) |
 | `npm run eval:usability -- <results.csv>` | Evaluation 3 (usability study summary) |
 
 First time running E2E tests: `npx playwright install chromium`.
@@ -265,7 +267,7 @@ See [eval/README.md](eval/README.md).
 | # | Requirement | Status |
 |---|---|---|
 | 1 | 20 exercises × ≥5 wrong answers, all caught, counterexamples proven shortest | Done — 105/105, see `eval/report.md` |
-| 2 | 30 real anonymised submissions vs instructor marks | Script and protocol ready; needs the data |
+| 2 | 30 real anonymised submissions vs instructor marks | Done on public AutomataTutor data with a stand-in marker — correctness 30/30, partial credit saturates at 80%; see `eval/real/automatatutor-aaa/REPORT.md` |
 | 3 | Usability test with ≥10 students | Protocol, SUS questionnaire and scoring ready; needs participants |
 
 ## Security notes

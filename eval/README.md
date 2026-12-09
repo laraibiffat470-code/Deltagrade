@@ -3,7 +3,7 @@
 | # | Requirement | Status | How to run |
 |---|---|---|---|
 | 1 | 20 exercises × ≥5 deliberately wrong submissions; every one caught; counterexamples proven shortest | **Done**: see [report.md](report.md) (105/105 caught, 105/105 proven shortest, 21/21 correct alternatives accepted) | `npm run eval` (also runs inside `npm test`) |
-| 2 | 30 real anonymised submissions vs the instructor's marks | Tooling ready, needs the data | `npm run eval:real -- <marks.csv> <reference.json> [settings.json]` |
+| 2 | 30 real anonymised submissions vs the instructor's marks | **Done on real public data** (AutomataTutor, 30 DFAs), marked by a rubric-based stand-in marker: correctness 30/30, but partial credit saturates (κ = 0.00 on pass/fail); see [real/automatatutor-aaa/REPORT.md](real/automatatutor-aaa/REPORT.md). Real instructor marks still welcome | `npm run eval:sample`, then `npm run eval:real -- <marks.csv> <reference.json> [settings.json]` |
 | 3 | Usability test with ≥10 students from another section | Protocol and scoring ready, needs participants | `npm run eval:usability -- <results.csv>` |
 
 ## 1. Deliberately wrong submissions
@@ -25,6 +25,15 @@ CFG membership test would need a second parser. A mutation check (turning a "wro
 suite fail, so the checks are not vacuous.
 
 ## 2. Real submissions vs instructor marks
+
+**Run on public data (December 2026):** 30 attempts at "Contains 'aaa' exactly once" sampled from the
+[AutomataTutor dataset](https://github.com/AutomataTutor/automatatutor-data), marked by hand with a pre-registered
+rubric before grading. Protocol, marks, results and analysis: [real/automatatutor-aaa/](real/automatatutor-aaa/)
+([REPORT.md](real/automatatutor-aaa/REPORT.md)). `npm run eval:sample -- <automatatutor-data> <out dir>` rebuilds
+the sample and a grade-free marking sheet; `npm run eval:explore` compares alternative partial-credit measures.
+
+The steps for a study with your own instructor's data:
+
 
 1. **Permission first.** Get written permission from the instructor, and ethics approval if your institution requires
    it for secondary use of coursework.
